@@ -1,11 +1,11 @@
-# Haseeb Butt — Portfolio
+# Portfolio
 
 Personal software engineer portfolio designed in the **International Typographic Style (Swiss Design)** using plain HTML, CSS, and vanilla JavaScript — zero build step required.
 
 ## File Structure
 
 ```text
-haseeb-butt-portfolio/
+portfolio/
 ├── index.html          # Semantic HTML5 markup & meta tags
 ├── css/
 │   └── style.css       # 12-column grid, 8px baseline, light/dark themes
