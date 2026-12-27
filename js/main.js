@@ -267,21 +267,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. SWISS 12-COLUMN GRID OVERLAY TOGGLE
-     ------------------------------------------------------------------------ */
-  const gridToggle = document.getElementById('grid-toggle');
-  const gridOverlay = document.getElementById('grid-overlay');
-
-  if (gridToggle && gridOverlay) {
-    gridToggle.addEventListener('click', () => {
-      const visible = gridOverlay.classList.toggle('is-visible');
-      gridToggle.setAttribute('aria-pressed', String(visible));
-      gridToggle.textContent = visible ? 'Hide Grid' : 'Show Grid';
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     9. SCROLL-TRIGGERED SECTION REVEALS
+     8. SCROLL-TRIGGERED SECTION REVEALS
      ------------------------------------------------------------------------ */
   const revealItems = document.querySelectorAll('[data-reveal]');
 
