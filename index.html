@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haseeb Butt — Software Engineer</title>
+  <meta name="description" content="Portfolio of Haseeb Butt, a Software Engineer based in Lahore, Pakistan and open to remote work worldwide. C++ and HTML projects, ACM Battle 1-0-1 finalist, and certifications.">
+  <meta name="author" content="Haseeb Butt">
+  <meta name="theme-color" content="#FFFFFF" id="meta-theme-color">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Haseeb Butt — Software Engineer">
+  <meta property="og:description" content="Disillusioned engineer. Software engineering student at FAST NUCES based in Lahore, Pakistan. Open to remote work everywhere.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Haseeb Butt — Software Engineer">
+  <meta name="twitter:description" content="Disillusioned engineer. Portfolio of Haseeb Butt — C++, HTML, projects, and recognition.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Typography: Inter (Neo-Grotesque) with system Helvetica/Arial fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- Prevent flash of wrong theme before first paint -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('hb-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (stored === 'light' || stored === 'dark') ? stored : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/intro.css">
+
+  <!-- Prevent flash of portfolio before intro plays (once per session) -->
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('hb-intro-played') !== '1') {
+          document.documentElement.classList.add('intro-active');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Cinematic VS Code Intro Overlay -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Portfolio intro animation">
+    <div class="intro-field" id="intro-field" aria-hidden="true"></div>
+    <button type="button" class="intro-skip" id="intro-skip">Skip <span aria-hidden="true">&rsaquo;</span></button>
+  </div>
+
+  <!-- Optional 12-column Swiss grid inspector overlay (toggled from footer) -->
+  <div class="grid-overlay" id="grid-overlay" aria-hidden="true">
+    <div class="container grid-overlay__inner">
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+    </div>
+  </div>
+
+  <!-- Header / Primary Navigation -->
+  <header class="site-header" id="top">
+    <div class="container grid site-header__inner">
+      <div class="col-span-3 site-header__brand-wrap">
+        <a href="#top" class="brand" aria-label="Haseeb Butt — Home">
+          <span class="brand__mark" aria-hidden="true">HB<span class="accent">.</span></span>
+          <span class="brand__name">Haseeb Butt</span>
+        </a>
+      </div>
+
+      <nav class="col-span-6 site-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a href="#about" class="site-nav__link"><span class="site-nav__num">01</span> About</a></li>
+          <li><a href="#projects" class="site-nav__link"><span class="site-nav__num">02</span> Projects</a></li>
+          <li><a href="#recognition" class="site-nav__link"><span class="site-nav__num">03</span> Recognition</a></li>
+          <li><a href="#skills" class="site-nav__link"><span class="site-nav__num">04</span> Skills</a></li>
+          <li><a href="#education" class="site-nav__link"><span class="site-nav__num">05</span> Education</a></li>
+          <li><a href="#contact" class="site-nav__link"><span class="site-nav__num">06</span> Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="col-span-3 site-header__controls">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="menu-toggle__label">Menu</span>
+          <span class="menu-toggle__bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll progress hairline -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Hanging Pull-Cord Light (Theme Toggle) -->
+    <div class="lamp-anchor" aria-hidden="false">
+      <button
+        type="button"
+        class="hanging-lamp"
+        id="theme-toggle"
+        aria-pressed="false"
+        aria-label="Pull hanging light to switch to dark mode"
+        title="Pull to toggle light / dark mode"
+      >
+        <span class="hanging-lamp__cord" aria-hidden="true"></span>
+        <span class="hanging-lamp__fixture" aria-hidden="true">
+          <svg viewBox="0 0 64 58" width="52" height="47" class="hanging-lamp__svg">
+            <!-- Socket -->
+            <rect x="27" y="0" width="10" height="7" class="lamp-cap"/>
+            <!-- Geometric Swiss conical shade -->
+            <polygon points="24,7 40,7 56,28 8,28" class="lamp-shade"/>
+            <!-- Accent bottom rim -->
+            <line x1="8" y1="28" x2="56" y2="28" class="lamp-rim" stroke-width="2.5"/>
+            <!-- Bulb -->
+            <circle cx="32" cy="30" r="6" class="lamp-bulb"/>
+            <!-- Crisp geometric light rays (visible in light mode) -->
+            <g class="lamp-rays">
+              <line x1="32" y1="40" x2="32" y2="54" stroke-width="1.5"/>
+              <line x1="20" y1="38" x2="12" y2="50" stroke-width="1.5"/>
+              <line x1="44" y1="38" x2="52" y2="50" stroke-width="1.5"/>
+            </g>
+          </svg>
+        </span>
+        <span class="hanging-lamp__hint" id="theme-toggle-label">ON</span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container">
+        <ul class="mobile-nav__list">
+          <li><a href="#about" class="mobile-nav__link"><span class="accent">01</span> About</a></li>
+          <li><a href="#projects" class="mobile-nav__link"><span class="accent">02</span> Projects</a></li>
+          <li><a href="#recognition" class="mobile-nav__link"><span class="accent">03</span> Recognition</a></li>
+          <li><a href="#skills" class="mobile-nav__link"><span class="accent">04</span> Skills</a></li>
+          <li><a href="#education" class="mobile-nav__link"><span class="accent">05</span> Education</a></li>
+          <li><a href="#contact" class="mobile-nav__link"><span class="accent">06</span> Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <!-- Metadata Bar -->
+        <div class="grid hero__meta">
+          <div class="col-span-3 meta-cell">
+            <span class="label">Index</span>
+            <span class="meta-cell__value">Portfolio — 2026</span>
+          </div>
+          <div class="col-span-3 meta-cell">
+            <span class="label">Location</span>
+            <span class="meta-cell__value">Lahore, Pakistan</span>
+          </div>
+          <div class="col-span-3 meta-cell">
+            <span class="label">Local Time (PKT)</span>
+            <span class="meta-cell__value" id="local-time">UTC+5</span>
+          </div>
+          <div class="col-span-3 meta-cell">
+            <span class="label">Availability</span>
+            <span class="meta-cell__value meta-cell__value--status">
+              <span class="status-square" aria-hidden="true"></span>
+              Open to Remote
+            </span>
+          </div>
+        </div>
+
+        <!-- Asymmetric Hero Composition -->
+        <div class="grid hero__main">
+          <div class="col-span-8 hero__identity">
+            <p class="label hero__eyebrow hero-anim" style="--delay: 0ms">Software Engineer</p>
+
+            <div class="hero__name-stage">
+              <h1 id="hero-title" class="hero__title hero-anim" style="--delay: 80ms">
+                <span class="hero__line">Haseeb</span>
+                <span class="hero__line">Butt<span class="accent">.</span></span>
+              </h1>
+
+              <!-- Floating Brand-Colored Interactive Tech Icons around Name (decorative, non-linking) -->
+              <ul class="hero-orbit" aria-label="Technologies and tools">
+                <li class="hero-orbit__item hero-orbit__item--cpp hero-anim" style="--delay: 220ms; --float-delay: 0s">
+                  <span class="orbit-chip orbit-chip--cpp" title="C++" role="img" aria-label="C++">
+                    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                      <path fill="#00599C" d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91z"/>
+                      <path fill="#FFFFFF" d="M12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.109-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79v.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79v.79z"/>
+                    </svg>
+                    <span class="orbit-chip__label">C++</span>
+                  </span>
+                </li>
+
+                <li class="hero-orbit__item hero-orbit__item--vscode hero-anim" style="--delay: 300ms; --float-delay: -1.2s">
+                  <span class="orbit-chip orbit-chip--vscode" title="VS Code" role="img" aria-label="VS Code">
+                    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="#007ACC">
+                      <path d="M23.15 2.587L18.21.21a1.494 1.494 0 00-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 00-1.276.057L.327 7.261A1 1 0 00.326 8.74L3.899 12 .326 15.26a1 1 0 00.001 1.479L1.65 17.94a.999.999 0 001.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 001.704.29l4.942-2.377A1.5 1.5 0 0024 20.06V3.939a1.5 1.5 0 00-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/>
+                    </svg>
+                    <span class="orbit-chip__label">VS Code</span>
+                  </span>
+                </li>
+
+                <li class="hero-orbit__item hero-orbit__item--html hero-anim" style="--delay: 380ms; --float-delay: -2.4s">
+                  <span class="orbit-chip orbit-chip--html" title="HTML5" role="img" aria-label="HTML5">
+                    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                      <path fill="#E34F26" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0z"/>
+                      <path fill="#EF652A" d="M12 2v20.06l6.95-1.98L20.5 2H12z"/>
+                      <path fill="#FFFFFF" d="M7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/>
+                    </svg>
+                    <span class="orbit-chip__label">HTML</span>
+                  </span>
+                </li>
+
+                <li class="hero-orbit__item hero-orbit__item--github hero-anim" style="--delay: 460ms; --float-delay: -0.6s">
+                  <span class="orbit-chip orbit-chip--github" title="GitHub" role="img" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="icon-github">
+                      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                    </svg>
+                    <span class="orbit-chip__label">GitHub</span>
+                  </span>
+                </li>
+
+                <li class="hero-orbit__item hero-orbit__item--linkedin hero-anim" style="--delay: 540ms; --float-delay: -1.8s">
+                  <span class="orbit-chip orbit-chip--linkedin" title="LinkedIn" role="img" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="#0A66C2">
+                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                    <span class="orbit-chip__label">LinkedIn</span>
+                  </span>
+                </li>
+
+                <li class="hero-orbit__item hero-orbit__item--term hero-anim" style="--delay: 620ms; --float-delay: -3.0s">
+                  <span class="orbit-chip orbit-chip--term" title="Console / CLI" role="img" aria-label="Console CLI">
+                    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter">
+                      <polyline points="4 7 10 12 4 17"/>
+                      <line x1="12" y1="17" x2="20" y2="17"/>
+                    </svg>
+                    <span class="orbit-chip__label">CLI</span>
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="hero__rule-block hero-anim--rule" aria-hidden="true"></div>
+            <p class="hero__tagline hero-anim" style="--delay: 180ms">Disillusioned engineer.</p>
+
+            <div class="hero__actions hero-anim" style="--delay: 260ms">
+              <a href="#projects" class="btn btn--primary">
+                <span>View Projects</span>
+                <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="#contact" class="btn btn--outline">
+                <span>Contact</span>
+                <span class="btn__arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Objective Swiss Constructive Graphic -->
+          <div class="col-span-4 hero__graphic-col hero-anim" style="--delay: 220ms">
+            <figure class="swiss-poster" aria-label="Geometric Swiss typographic composition">
+              <svg viewBox="0 0 320 384" width="320" height="384" class="swiss-poster__svg" role="img" aria-label="Geometric Swiss typographic composition featuring Haseeb Butt side profile in the red FIG. 00 panel">
+                <defs>
+                  <clipPath id="fig00-clip">
+                    <rect x="160" y="192" width="160" height="192"/>
+                  </clipPath>
+                </defs>
+                <!-- Base grid cell divisions -->
+                <rect x="0" y="0" width="320" height="384" class="sp-bg"/>
+                <rect x="0" y="0" width="160" height="192" class="sp-ink"/>
+                <rect x="160" y="192" width="160" height="192" class="sp-accent"/>
+                <rect x="160" y="0" width="160" height="96" class="sp-bg-alt"/>
+                <!-- Constructive circles / quarter-arcs -->
+                <path d="M 160 192 L 320 192 A 160 160 0 0 1 160 352 Z" class="sp-ink" opacity="0.14"/>
+                <!-- Swiss Duotone Portrait strictly inside the bottom-right red FIG. 00 box -->
+                <g clip-path="url(#fig00-clip)">
+                  <image
+                    href="assets/hero-profile.jpg"
+                    x="156"
+                    y="194"
+                    width="168"
+                    height="200"
+                    preserveAspectRatio="xMidYMin slice"
+                    class="sp-duotone-img"
+                  />
+                </g>
+                <circle cx="80" cy="288" r="56" class="sp-ink"/>
+                <circle cx="80" cy="288" r="24" class="sp-bg"/>
+                <!-- Hairline alignment rules -->
+                <line x1="0" y1="96" x2="320" y2="96" class="sp-line"/>
+                <line x1="0" y1="192" x2="320" y2="192" class="sp-line"/>
+                <line x1="0" y1="288" x2="320" y2="288" class="sp-line" opacity="0.55"/>
+                <line x1="80" y1="0" x2="80" y2="384" class="sp-line"/>
+                <line x1="160" y1="0" x2="160" y2="384" class="sp-line"/>
+                <line x1="240" y1="0" x2="240" y2="384" class="sp-line" opacity="0.55"/>
+                <!-- Crisp diagonal vector -->
+                <line x1="0" y1="192" x2="160" y2="0" class="sp-accent-stroke" stroke-width="4"/>
+                <!-- Minimalist coordinates -->
+                <text x="16" y="34" class="sp-text-inv">31.5204&deg; N</text>
+                <text x="16" y="54" class="sp-text-inv">74.3587&deg; E</text>
+                <text x="176" y="366" class="sp-text-accent-inv">FIG. 00</text>
+                <!-- Official FAST-NUCES emblem centered directly above label -->
+                <circle cx="240" cy="48" r="36" class="sp-logo-bg"/>
+                <image
+                  href="assets/fast-nuces-logo.png"
+                  x="206"
+                  y="14"
+                  width="68"
+                  height="68"
+                  preserveAspectRatio="xMidYMid meet"
+                  class="sp-uni-logo"
+                />
+                <text x="176" y="152" class="sp-text-ink">FAST—NUCES</text>
+                <text x="176" y="172" class="sp-text-ink">SEM. 02</text>
+              </svg>
+              <figcaption class="swiss-poster__caption">
+                <span class="label">Composition 00</span>
+                <span class="label">12-Col / 8px Unit</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Quick Index Strip -->
+        <div class="grid hero__index-strip">
+          <a href="#projects" class="col-span-3 index-card">
+            <span class="label accent">02 / Projects</span>
+            <span class="index-card__value">02 Selected Works</span>
+          </a>
+          <a href="#recognition" class="col-span-3 index-card">
+            <span class="label">03 / Recognition</span>
+            <span class="index-card__value">Battle 1-0-1 &middot; 3rd</span>
+          </a>
+          <a href="https://github.com/h4seebbutt" target="_blank" rel="noopener noreferrer" class="col-span-3 index-card">
+            <span class="label">Code</span>
+            <span class="index-card__value">github.com/h4seebbutt &#8599;</span>
+          </a>
+          <a href="https://www.linkedin.com/in/haseeb-butt-3ba4b4322" target="_blank" rel="noopener noreferrer" class="col-span-3 index-card">
+            <span class="label">Network</span>
+            <span class="index-card__value">LinkedIn Profile &#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / About -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container grid">
+        <div class="col-span-3 section__header" data-reveal>
+          <span class="section__num" aria-hidden="true">01</span>
+          <h2 id="about-heading" class="section__label label">About</h2>
+        </div>
+
+        <div class="col-span-5 about__content" data-reveal style="--reveal-delay: 80ms">
+          <p class="about__statement">Disillusioned engineer.</p>
+
+          <dl class="spec-list">
+            <div class="spec-list__row">
+              <dt class="label">Name</dt>
+              <dd>Haseeb Butt</dd>
+            </div>
+            <div class="spec-list__row">
+              <dt class="label">Role</dt>
+              <dd>Software Engineer</dd>
+            </div>
+            <div class="spec-list__row">
+              <dt class="label">Base</dt>
+              <dd>Lahore, Pakistan</dd>
+            </div>
+            <div class="spec-list__row">
+              <dt class="label">Remote</dt>
+              <dd>Open to remote work everywhere</dd>
+            </div>
+            <div class="spec-list__row">
+              <dt class="label">Education</dt>
+              <dd>FAST NUCES (2nd Semester)</dd>
+            </div>
+            <div class="spec-list__row">
+              <dt class="label">Languages</dt>
+              <dd>C++, HTML</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="col-span-1 spacer-col" aria-hidden="true"></div>
+
+        <div class="col-span-3 about__media" data-reveal style="--reveal-delay: 160ms">
+          <figure class="portrait-frame" id="portrait-frame">
+            <div class="portrait-frame__box">
+              <img
+                src="assets/profile.jpg"
+                alt="Portrait of Haseeb Butt"
+                class="portrait-frame__img"
+                id="portrait-img"
+                loading="lazy"
+              >
+              <div class="portrait-frame__placeholder" id="portrait-placeholder" aria-hidden="true">
+                <div class="portrait-placeholder__top">
+                  <span class="label">Fig. 01</span>
+                  <span class="portrait-placeholder__dot"></span>
+                </div>
+                <div class="portrait-placeholder__monogram">HB</div>
+                <div class="portrait-placeholder__bottom">
+                  <span class="label">Portrait Placeholder</span>
+                  <span class="portrait-placeholder__path">assets/profile.jpg</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="portrait-frame__caption">
+              <span class="label">Haseeb Butt</span>
+              <span class="label">Lahore, PK</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container grid">
+        <div class="col-span-3 section__header" data-reveal>
+          <span class="section__num" aria-hidden="true">02</span>
+          <h2 id="projects-heading" class="section__label label">Projects</h2>
+          <p class="section__count label">02 Entries</p>
+        </div>
+
+        <div class="col-span-9 projects__wrap">
+          <!-- Minimal Swiss Filter Bar -->
+          <div class="filter-bar" role="group" aria-label="Filter projects by category" data-reveal style="--reveal-delay: 60ms">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+              All <span class="filter-btn__count">(02)</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="cpp" aria-pressed="false">
+              C++ <span class="filter-btn__count">(01)</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">
+              Web <span class="filter-btn__count">(01)</span>
+            </button>
+          </div>
+
+          <!-- Project 02.1 -->
+          <article class="project-row" data-category="cpp" data-reveal style="--reveal-delay: 100ms">
+            <div class="project-row__visual">
+              <svg viewBox="0 0 240 160" width="240" height="160" class="project-diagram" role="img" aria-label="Wire-tile grid schematic representing Circuit Cascade Game">
+                <rect x="0" y="0" width="240" height="160" class="pd-bg"/>
+                <!-- 6x4 tile grid -->
+                <g class="pd-grid">
+                  <line x1="40" y1="0" x2="40" y2="160"/>
+                  <line x1="80" y1="0" x2="80" y2="160"/>
+                  <line x1="120" y1="0" x2="120" y2="160"/>
+                  <line x1="160" y1="0" x2="160" y2="160"/>
+                  <line x1="200" y1="0" x2="200" y2="160"/>
+                  <line x1="0" y1="40" x2="240" y2="40"/>
+                  <line x1="0" y1="80" x2="240" y2="80"/>
+                  <line x1="0" y1="120" x2="240" y2="120"/>
+                </g>
+                <!-- Inactive wire tiles -->
+                <path d="M 60 0 L 60 20 L 80 20" class="pd-wire-muted" fill="none" stroke-width="2"/>
+                <path d="M 180 40 L 180 60 L 200 60" class="pd-wire-muted" fill="none" stroke-width="2"/>
+                <path d="M 40 140 L 60 140 L 60 160" class="pd-wire-muted" fill="none" stroke-width="2"/>
+                <path d="M 140 120 L 140 140 L 160 140" class="pd-wire-muted" fill="none" stroke-width="2"/>
+                <!-- Active cascade circuit path -->
+                <path d="M 20 60 L 60 60 L 60 100 L 140 100 L 140 60 L 220 60" class="pd-wire-active" fill="none" stroke-width="4"/>
+                <!-- Power source node -->
+                <rect x="8" y="48" width="24" height="24" class="pd-ink"/>
+                <circle cx="20" cy="60" r="4" class="pd-bg"/>
+                <!-- Junction nodes -->
+                <rect x="55" y="95" width="10" height="10" class="pd-accent"/>
+                <rect x="135" y="95" width="10" height="10" class="pd-accent"/>
+                <rect x="135" y="55" width="10" height="10" class="pd-ink"/>
+                <!-- Battery destination node -->
+                <rect x="208" y="48" width="24" height="24" class="pd-accent"/>
+                <rect x="216" y="56" width="8" height="8" class="pd-bg"/>
+                <!-- Label -->
+                <text x="12" y="148" class="pd-label">LVL 01—03 / CASCADE</text>
+              </svg>
+            </div>
+
+            <div class="project-row__body">
+              <div class="project-row__meta-top">
+                <span class="label accent">02.1</span>
+                <span class="label">C++ Console Application</span>
+              </div>
+
+              <h3 class="project-row__title">Circuit Cascade Game</h3>
+              <p class="project-row__desc">
+                A C++ console-based puzzle game where players rotate and swap wire tiles to connect power sources to batteries, trigger scoring cascades, and challenge themselves across three levels. Built using modular functions, arrays, and file handling.
+              </p>
+
+              <dl class="project-specs">
+                <div>
+                  <dt class="label">Role</dt>
+                  <dd>Sole Developer</dd>
+                </div>
+                <div>
+                  <dt class="label">Stack</dt>
+                  <dd>C++</dd>
+                </div>
+                <div>
+                  <dt class="label">Concepts</dt>
+                  <dd>Modular functions, arrays, file handling</dd>
+                </div>
+              </dl>
+
+              <div class="project-row__links">
+                <a
+                  href="https://github.com/h4seebbutt/Circuit-Cascade-game"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                >
+                  GitHub Repository <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02.2 -->
+          <article class="project-row" data-category="web" data-reveal style="--reveal-delay: 140ms">
+            <div class="project-row__visual">
+              <svg viewBox="0 0 240 160" width="240" height="160" class="project-diagram" role="img" aria-label="Multi-page layout wireframe representing The Coffee Corner Website">
+                <rect x="0" y="0" width="240" height="160" class="pd-bg"/>
+                <!-- Browser frame / top bar -->
+                <rect x="16" y="16" width="208" height="128" class="pd-frame" fill="none" stroke-width="1.5"/>
+                <line x1="16" y1="36" x2="224" y2="36" class="pd-frame" stroke-width="1.5"/>
+                <rect x="24" y="23" width="20" height="6" class="pd-ink"/>
+                <line x1="156" y1="26" x2="172" y2="26" class="pd-frame" stroke-width="2"/>
+                <line x1="180" y1="26" x2="196" y2="26" class="pd-frame" stroke-width="2"/>
+                <line x1="204" y1="26" x2="216" y2="26" class="pd-accent-stroke" stroke-width="2"/>
+                <!-- Editorial layout blocks -->
+                <rect x="24" y="48" width="96" height="52" class="pd-ink"/>
+                <rect x="132" y="48" width="84" height="12" class="pd-accent"/>
+                <line x1="132" y1="70" x2="216" y2="70" class="pd-frame" stroke-width="2"/>
+                <line x1="132" y1="80" x2="200" y2="80" class="pd-frame" stroke-width="2"/>
+                <line x1="132" y1="90" x2="210" y2="90" class="pd-frame" stroke-width="2"/>
+                <!-- Three columns bottom -->
+                <rect x="24" y="112" width="58" height="20" class="pd-fill-muted"/>
+                <rect x="91" y="112" width="58" height="20" class="pd-fill-muted"/>
+                <rect x="158" y="112" width="58" height="20" class="pd-fill-muted"/>
+                <!-- Label -->
+                <text x="24" y="156" class="pd-label">EST. 2009 / MULTI-PAGE HTML5</text>
+              </svg>
+            </div>
+
+            <div class="project-row__body">
+              <div class="project-row__meta-top">
+                <span class="label accent">02.2</span>
+                <span class="label">Static Multi-Page Website</span>
+              </div>
+
+              <h3 class="project-row__title">The Coffee Corner Website</h3>
+              <p class="project-row__desc">
+                A static, multi-page caf&eacute; website built with HTML5 and embedded CSS3 for The Coffee Corner &mdash; a coffee shop brand founded in 2009 in Faisalabad with locations across Pakistan.
+              </p>
+
+              <dl class="project-specs">
+                <div>
+                  <dt class="label">Role</dt>
+                  <dd>Sole Developer</dd>
+                </div>
+                <div>
+                  <dt class="label">Stack</dt>
+                  <dd>HTML5, Embedded CSS3</dd>
+                </div>
+                <div>
+                  <dt class="label">Format</dt>
+                  <dd>Multi-page static site</dd>
+                </div>
+              </dl>
+
+              <div class="project-row__links">
+                <a
+                  href="https://github.com/h4seebbutt/thecoffeecorner"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                >
+                  GitHub Repository <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Recognition (Achievements & Certifications) -->
+    <section class="section" id="recognition" aria-labelledby="recognition-heading">
+      <div class="container grid">
+        <div class="col-span-3 section__header" data-reveal>
+          <span class="section__num" aria-hidden="true">03</span>
+          <h2 id="recognition-heading" class="section__label label">Recognition</h2>
+          <p class="section__count label">Achievements &amp; Certs</p>
+        </div>
+
+        <div class="col-span-9">
+          <div class="ledger">
+            <!-- Achievement -->
+            <article class="ledger__row" data-reveal style="--reveal-delay: 80ms">
+              <div class="ledger__col-meta">
+                <span class="label">Achievement</span>
+                <span class="tag tag--accent">3rd Place</span>
+              </div>
+              <div class="ledger__col-main">
+                <h3 class="ledger__title">Battle 1-0-1 Finalists</h3>
+                <p class="ledger__desc">
+                  Our team, <strong>Gizmo.jr</strong>, secured 3rd position in the final round of Battle 1-0-1, a coding competition organized by the ACM at FAST NUCES, Chiniot-Faisalabad Campus.
+                </p>
+                <p class="ledger__sub label">Organizer: ACM &middot; FAST NUCES, Chiniot-Faisalabad Campus</p>
+              </div>
+              <div class="ledger__col-action">
+                <span class="label">Finalist</span>
+              </div>
+            </article>
+
+            <!-- Certification -->
+            <article class="ledger__row" data-reveal style="--reveal-delay: 160ms">
+              <div class="ledger__col-meta">
+                <span class="label">Certification</span>
+                <span class="tag">Verified</span>
+              </div>
+              <div class="ledger__col-main">
+                <h3 class="ledger__title">Microsoft Office Specialist: Word 2019 Associate</h3>
+                <p class="ledger__desc">
+                  Official associate-level certification validating core proficiency in Microsoft Word 2019, verifiable via Certiport transcript.
+                </p>
+                <p class="ledger__sub label">Issuer: Microsoft &middot; Certiport</p>
+              </div>
+              <div class="ledger__col-action">
+                <a
+                  href="https://www.certiport.com/portal/Pages/PrintTranscriptInfo.aspx?action=Cert&amp;id=418&amp;cvid=7MphMIinAi4v+25eWvVZ2g=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                >
+                  Transcript <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Skills -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container grid">
+        <div class="col-span-3 section__header" data-reveal>
+          <span class="section__num" aria-hidden="true">04</span>
+          <h2 id="skills-heading" class="section__label label">Skills</h2>
+          <p class="section__count label">Languages</p>
+        </div>
+
+        <div class="col-span-9">
+          <div class="skills-list">
+            <div class="skill-row" data-reveal style="--reveal-delay: 80ms">
+              <span class="skill-row__num label accent">01</span>
+              <h3 class="skill-row__name">C++</h3>
+              <p class="skill-row__detail">
+                Console applications, modular functions, arrays, file handling, and competitive programming.
+              </p>
+              <span class="skill-row__type label">Language</span>
+            </div>
+
+            <div class="skill-row" data-reveal style="--reveal-delay: 160ms">
+              <span class="skill-row__num label accent">02</span>
+              <h3 class="skill-row__name">HTML</h3>
+              <p class="skill-row__detail">
+                Static multi-page document structure and semantic markup for the web.
+              </p>
+              <span class="skill-row__type label">Language</span>
+            </div>
+          </div>
+
+          <p class="skills-note" data-reveal style="--reveal-delay: 220ms">
+            Currently focused on computer science fundamentals as a 2nd semester student at FAST NUCES.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Education -->
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="container grid">
+        <div class="col-span-3 section__header" data-reveal>
+          <span class="section__num" aria-hidden="true">05</span>
+          <h2 id="education-heading" class="section__label label">Education</h2>
+        </div>
+
+        <div class="col-span-9">
+          <article class="edu-row" data-reveal style="--reveal-delay: 100ms">
+            <div class="edu-row__period">
+              <span class="label">Status</span>
+              <p class="edu-row__status">2nd Semester<br>Student</p>
+            </div>
+            <div class="edu-row__main">
+              <h3 class="edu-row__school">FAST NUCES</h3>
+              <p class="edu-row__full">National University of Computer and Emerging Sciences</p>
+              <ul class="edu-row__notes">
+                <li>Active in programming competitions &mdash; 3rd Place, ACM Battle 1-0-1 (Team Gizmo.jr).</li>
+                <li>Foundational coursework in C++ programming and problem solving.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / Contact -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container grid">
+        <div class="col-span-3 section__header" data-reveal>
+          <span class="section__num accent" aria-hidden="true">06</span>
+          <h2 id="contact-heading" class="section__label label">Contact</h2>
+        </div>
+
+        <div class="col-span-9" data-reveal style="--reveal-delay: 100ms">
+          <p class="contact__headline">Get in touch<span class="accent">.</span></p>
+          <p class="contact__sub">
+            Based in Lahore, Pakistan. Open to remote work everywhere, collaborations, and interesting problems.
+          </p>
+
+          <div class="contact__email-block">
+            <a href="mailto:h4seebbuttt@gmail.com" class="contact__email">h4seebbuttt@gmail.com</a>
+            <button type="button" class="btn btn--outline copy-btn" id="copy-email" data-email="h4seebbuttt@gmail.com">
+              Copy Email
+            </button>
+            <span class="sr-only" id="copy-status" aria-live="polite"></span>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://github.com/h4seebbutt" target="_blank" rel="noopener noreferrer" class="contact-links__row">
+              <span class="label">GitHub</span>
+              <span class="contact-links__value">github.com/h4seebbutt</span>
+              <span class="contact-links__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a href="https://www.linkedin.com/in/haseeb-butt-3ba4b4322" target="_blank" rel="noopener noreferrer" class="contact-links__row">
+              <span class="label">LinkedIn</span>
+              <span class="contact-links__value">linkedin.com/in/haseeb-butt-3ba4b4322</span>
+              <span class="contact-links__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <div class="contact-links__row contact-links__row--static">
+              <span class="label">Location</span>
+              <span class="contact-links__value">Lahore, Pakistan &middot; Remote Worldwide</span>
+              <span class="contact-links__arrow" aria-hidden="true">&mdash;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container grid site-footer__inner">
+      <div class="col-span-4">
+        <span class="label">&copy; 2026 Haseeb Butt</span>
+      </div>
+      <div class="col-span-4 site-footer__center">
+        <span class="label">International Typographic Style</span>
+      </div>
+      <div class="col-span-4 site-footer__right">
+        <button
+          type="button"
+          class="footer-util-btn"
+          id="grid-toggle"
+          aria-pressed="false"
+        >
+          Show Grid
+        </button>
+        <a href="#top" class="footer-util-btn">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/intro.js" defer></script>
+</body>
+</html>
