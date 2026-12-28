@@ -331,7 +331,7 @@
         <div class="grid hero__index-strip">
           <a href="#projects" class="col-span-3 index-card">
             <span class="label accent">02 / Projects</span>
-            <span class="index-card__value">02 Selected Works</span>
+            <span class="index-card__value">03 Selected Works</span>
           </a>
           <a href="#recognition" class="col-span-3 index-card">
             <span class="label">03 / Recognition</span>
@@ -427,17 +427,17 @@
         <div class="col-span-3 section__header" data-reveal>
           <span class="section__num" aria-hidden="true">02</span>
           <h2 id="projects-heading" class="section__label label">Projects</h2>
-          <p class="section__count label">02 Entries</p>
+          <p class="section__count label">03 Entries</p>
         </div>
 
         <div class="col-span-9 projects__wrap">
           <!-- Minimal Swiss Filter Bar -->
           <div class="filter-bar" role="group" aria-label="Filter projects by category" data-reveal style="--reveal-delay: 60ms">
             <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
-              All <span class="filter-btn__count">(02)</span>
+              All <span class="filter-btn__count">(03)</span>
             </button>
             <button type="button" class="filter-btn" data-filter="cpp" aria-pressed="false">
-              C++ <span class="filter-btn__count">(01)</span>
+              C++ <span class="filter-btn__count">(02)</span>
             </button>
             <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">
               Web <span class="filter-btn__count">(01)</span>
@@ -522,7 +522,77 @@
           </article>
 
           <!-- Project 02.2 -->
-          <article class="project-row" data-category="web" data-reveal style="--reveal-delay: 140ms">
+          <article class="project-row" data-category="cpp" data-reveal style="--reveal-delay: 140ms">
+            <div class="project-row__visual">
+              <svg viewBox="0 0 240 160" width="240" height="160" class="project-diagram" role="img" aria-label="Minimalist chessboard schematic representing Chess Game">
+                <rect x="0" y="0" width="240" height="160" class="pd-bg"/>
+                <!-- 6x4 geometric chessboard window -->
+                <rect x="24" y="16" width="192" height="112" class="pd-frame" fill="none" stroke-width="1.5"/>
+                <!-- Alternating dark squares -->
+                <rect x="56" y="16" width="32" height="28" class="pd-ink"/>
+                <rect x="120" y="16" width="32" height="28" class="pd-ink"/>
+                <rect x="184" y="16" width="32" height="28" class="pd-ink"/>
+                <rect x="24" y="44" width="32" height="28" class="pd-ink"/>
+                <rect x="88" y="44" width="32" height="28" class="pd-ink"/>
+                <rect x="152" y="44" width="32" height="28" class="pd-ink"/>
+                <rect x="56" y="72" width="32" height="28" class="pd-ink"/>
+                <rect x="120" y="72" width="32" height="28" class="pd-ink"/>
+                <rect x="184" y="72" width="32" height="28" class="pd-ink"/>
+                <rect x="24" y="100" width="32" height="28" class="pd-ink"/>
+                <rect x="88" y="100" width="32" height="28" class="pd-ink"/>
+                <rect x="152" y="100" width="32" height="28" class="pd-ink"/>
+                <!-- Highlighted legal move target squares & path -->
+                <rect x="88" y="72" width="32" height="28" class="pd-accent"/>
+                <rect x="120" y="44" width="32" height="28" fill="none" class="pd-accent-stroke" stroke-width="2.5"/>
+                <line x1="104" y1="86" x2="136" y2="58" class="pd-wire-active" stroke-width="3"/>
+                <circle cx="104" cy="86" r="6" class="pd-bg"/>
+                <circle cx="136" cy="58" r="4" class="pd-accent"/>
+                <!-- Label -->
+                <text x="24" y="148" class="pd-label">2P TERMINAL / E2&rarr;E4</text>
+              </svg>
+            </div>
+
+            <div class="project-row__body">
+              <div class="project-row__meta-top">
+                <span class="label accent">02.2</span>
+                <span class="label">C++ Terminal Game</span>
+              </div>
+
+              <h3 class="project-row__title">Chess Game</h3>
+              <p class="project-row__desc">
+                A two-player terminal chess game built in a single C++11 file with a main menu, green move highlighting, legal move validation, castling, en passant, pawn promotion, and check, checkmate, stalemate, and draw detection.
+              </p>
+
+              <dl class="project-specs">
+                <div>
+                  <dt class="label">Role</dt>
+                  <dd>Sole Developer</dd>
+                </div>
+                <div>
+                  <dt class="label">Stack</dt>
+                  <dd>C++11, ANSI Terminal</dd>
+                </div>
+                <div>
+                  <dt class="label">Rules</dt>
+                  <dd>Castling, en passant, draws</dd>
+                </div>
+              </dl>
+
+              <div class="project-row__links">
+                <a
+                  href="https://github.com/h4seebbutt/chess-game"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                >
+                  GitHub Repository <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02.3 -->
+          <article class="project-row" data-category="web" data-reveal style="--reveal-delay: 180ms">
             <div class="project-row__visual">
               <svg viewBox="0 0 240 160" width="240" height="160" class="project-diagram" role="img" aria-label="Multi-page layout wireframe representing The Coffee Corner Website">
                 <rect x="0" y="0" width="240" height="160" class="pd-bg"/>
@@ -550,7 +620,7 @@
 
             <div class="project-row__body">
               <div class="project-row__meta-top">
-                <span class="label accent">02.2</span>
+                <span class="label accent">02.3</span>
                 <span class="label">Static Multi-Page Website</span>
               </div>
 
